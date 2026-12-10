@@ -7,14 +7,20 @@ VENTANA = 8   # segundos que sigue atento después de una orden
 
 
 def procesar(orden):
-    """Ejecuta una orden. Devuelve False si el usuario pidió salir."""
     if normalizar(orden) in ("salir", "chao", "hasta luego"):
         hablar("Hasta luego")
         return False
-    cmd = interpretar(orden)
+    cmd = interpretar(orden)            # 1) catálogo: rápido y gratis
     if cmd:
         hablar(f"Listo, abriendo {cmd['alias'][0]}")
         ejecutar(cmd)
+        return True
+    tipo, valor = consultar(orden)      # 2) LLM solo si el catálogo no encontró nada
+    if tipo == "abrir":
+        hablar(f"Listo, abriendo {valor['alias'][0]}")
+        ejecutar(valor)
+    elif tipo == "responder":
+        hablar(valor)
     else:
         hablar("No entendí esa orden")
     return True
