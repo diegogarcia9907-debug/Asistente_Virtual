@@ -1,0 +1,39 @@
+{
+  "youtube": {
+    "tipo": "web",
+    "destino": "https://youtube.com",
+    "alias": ["youtube", "you tube"]
+  },
+  "documentos": {
+    "tipo": "ruta",
+    "destino": "~/Documents",
+    "alias": ["documentos", "mis documentos"]
+  },
+  "calculadora": {
+    "tipo": "app",
+    "windows": "calc.exe",
+    "linux": "gnome-calculator",
+    "alias": ["calculadora", "calcu"]
+  },
+  "outlook": {
+    "tipo": "app",
+    "windows": "outlook",
+    "alias": ["outlook", "correo", "mis correos"]
+  },
+  "escritorio remoto": {
+    "tipo": "app",
+    "windows": "mstsc.exe",
+    "alias": ["escritorio remoto", "conexion remota"]
+  },
+  "bloc de notas": {
+    "tipo": "app",
+    "windows": "notepad.exe",
+    "linux": "gedit",
+    "alias": ["bloc de notas", "bloc", "notepad"]
+  },
+  "teams": {
+    "tipo": "app",
+    "windows": "msteams:",
+    "alias": ["teams", "tims", "microsoft teams"]
+  }
+}
