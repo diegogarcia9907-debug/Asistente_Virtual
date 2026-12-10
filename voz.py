@@ -1,5 +1,6 @@
 import numpy as np
 import sounddevice as sd
+import pyttsx3 
 from faster_whisper import WhisperModel
 
 SAMPLE_RATE = 16000
@@ -23,3 +24,15 @@ def transcribir(audio, prompt=""):
 
 def escuchar(prompt=""):
     return transcribir(grabar(), prompt)
+
+def hablar(texto):
+    # Creamos el motor en cada llamada: evita un fallo conocido de pyttsx3
+    # donde la segunda frase no se dice
+    motor = pyttsx3.init()
+    for v in motor.getProperty("voices"):
+        if "spanish" in v.name.lower() or "es-" in v.id.lower() or "es_" in v.id.lower():
+            motor.setProperty("voice", v.id)
+            break
+    motor.setProperty("rate", 175)  # velocidad; baja a 150 si va muy rápido
+    motor.say(texto)
+    motor.runAndWait()
