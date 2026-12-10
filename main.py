@@ -1,20 +1,38 @@
-from voz import escuchar, hablar
-from cerebro import interpretar, vocabulario
+from voz import escuchar, escuchar_frase, hablar
+from cerebro import interpretar, vocabulario, detectar_activacion, normalizar, NOMBRE
 from acciones import ejecutar
 
-print("Enter = hablar | o escribe una orden | 'salir' para terminar")
-hablar("Hola, ¿en qué te ayudo?")
-while True:
-    entrada = input("> ").strip()
-    if entrada in ("salir", "chao"):
+ACTIVACION = f"Oye {NOMBRE}, abre Outlook."
+
+def procesar(orden):
+    if normalizar(orden) in ("salir", "chao", "hasta luego"):
         hablar("Hasta luego")
-        break
-    if entrada == "":
-        entrada = escuchar(vocabulario())
-        print(f"Escuché: {entrada!r}")
-    cmd = interpretar(entrada)
+        return False
+    cmd = interpretar(orden)
     if cmd:
-        hablar(f"Abriendo {cmd['alias'][0]}")
+        hablar(f"Listo, abriendo {cmd['alias'][0]}")
         ejecutar(cmd)
     else:
         hablar("No entendí esa orden")
+    return True
+
+print(f"Manos libres activo. Di 'oye {NOMBRE}' (Ctrl+C para salir)")
+try:
+    while True:
+        texto = escuchar_frase(prompt=ACTIVACION)
+        if not texto:
+            continue
+        orden = detectar_activacion(texto)
+        if orden is None:
+            continue                      # no era para el asistente
+        if not orden:
+            hablar("Dime")
+            orden = escuchar_frase(timeout=6, prompt=vocabulario())
+            if not orden:
+                hablar("No te escuché")
+                continue
+        print(f"Orden: {orden!r}")
+        if not procesar(orden):
+            break
+except KeyboardInterrupt:
+    print("\nCerrado.")

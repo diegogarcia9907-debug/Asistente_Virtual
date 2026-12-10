@@ -1,6 +1,17 @@
+import difflib
 import re, json, unicodedata
 from pathlib import Path
 
+NOMBRE = "asistente"   # cámbialo por el nombre que quieras darle
+
+def detectar_activacion(texto):
+    """Si oye el nombre, devuelve lo que viene después (puede ser '').
+    Si no lo oye, devuelve None."""
+    palabras = normalizar(texto).split()
+    for i, p in enumerate(palabras):
+        if difflib.SequenceMatcher(None, p, NOMBRE).ratio() >= 0.75:
+            return " ".join(palabras[i + 1:])
+    return None
 def cargar_catalogo():
     ruta = Path(__file__).parent / "catalogo.json"
     with open(ruta, encoding="utf-8") as f:
